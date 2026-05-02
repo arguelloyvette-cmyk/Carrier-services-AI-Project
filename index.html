@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrier Services × IA — Plan 90 Días</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c12;
+    --bg2: #0d1320;
+    --bg3: #111827;
+    --line: rgba(255,255,255,0.07);
+    --teal: #00d4b4;
+    --teal-dim: rgba(0,212,180,0.15);
+    --teal-glow: rgba(0,212,180,0.4);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245,158,11,0.15);
+    --rose: #f43f5e;
+    --rose-dim: rgba(244,63,94,0.15);
+    --blue: #3b82f6;
+    --blue-dim: rgba(59,130,246,0.15);
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --subtle: #1e293b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* GRID BACKGROUND */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,180,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,180,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 40px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,180,0.08) 0%, transparent 70%);
+    right: -200px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-orb2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,130,246,0.06) 0%, transparent 70%);
+    left: -100px;
+    bottom: -100px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+
+  h1 .accent { color: var(--teal); }
+  h1 .dim { color: var(--muted); }
+
+  .hero-desc {
+    font-size: 18px;
+    color: #94a3b8;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    background: var(--teal-dim);
+    border: 1px solid var(--teal);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  /* PILARES */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    max-width: 80px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 64px;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .pillar {
+    background: var(--bg);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .pillar:hover { background: var(--bg2); }
+
+  .pillar-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.06;
+    position: absolute;
+    top: 20px;
+    right: 24px;
+  }
+
+  .pillar-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .pillar-icon.teal { background: var(--teal-dim); }
+  .pillar-icon.amber { background: var(--amber-dim); }
+  .pillar-icon.blue { background: var(--blue-dim); }
+
+  .pillar h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .pillar p {
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.7;
+  }
+
+  .pillar-tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tag-teal { background: var(--teal-dim); color: var(--teal); }
+  .tag-amber { background: var(--amber-dim); color: var(--amber); }
+  .tag-blue { background: var(--blue-dim); color: var(--blue); }
+
+  /* TIMELINE */
+  .timeline-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .months-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .month-col {
+    padding: 48px 36px;
+    border-right: 1px solid var(--line);
+    position: relative;
+  }
+
+  .month-col:last-child { border-right: none; }
+
+  .month-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .month-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .month-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .month-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-teal { background: var(--teal); box-shadow: 0 0 8px var(--teal-glow); }
+  .dot-amber { background: var(--amber); }
+  .dot-blue { background: var(--blue); }
+
+  .week-list { display: flex; flex-direction: column; gap: 16px; }
+
+  .week-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .week-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .week-badge.m1 { background: var(--teal-dim); color: var(--teal); }
+  .week-badge.m2 { background: var(--amber-dim); color: var(--amber); }
+  .week-badge.m3 { background: var(--blue-dim); color: var(--blue); }
+
+  .week-text {
+    font-size: 13.5px;
+    color: #94a3b8;
+    line-height: 1.55;
+  }
+
+  .week-text strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  /* PRIORITY MATRIX */
+  .matrix-section { background: var(--bg); }
+
+  .matrix-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .matrix-container {
+    position: relative;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    padding: 40px;
+    aspect-ratio: 1;
+  }
+
+  .matrix-grid {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .quadrant {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 10px;
+  }
+
+  .q1 { background: rgba(0,212,180,0.05); border: 1px solid rgba(0,212,180,0.12); }
+  .q2 { background: rgba(245,158,11,0.05); border: 1px solid rgba(245,158,11,0.1); }
+  .q3 { background: rgba(100,116,139,0.04); border: 1px solid rgba(100,116,139,0.1); }
+  .q4 { background: rgba(59,130,246,0.05); border: 1px solid rgba(59,130,246,0.1); }
+
+  .q-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .q1 .q-label { color: var(--teal); }
+  .q2 .q-label { color: var(--amber); }
+  .q3 .q-label { color: var(--muted); }
+  .q4 .q-label { color: var(--blue); }
+
+  /* Matrix axis labels */
+  .axis-y {
+    position: absolute;
+    left: -32px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .axis-x {
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* Dot initiatives on matrix */
+  .matrix-dot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .matrix-dot-circle {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+
+  .matrix-dot:hover .matrix-dot-circle {
+    transform: scale(1.5);
+  }
+
+  .matrix-dot-label {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 3px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .matrix-dot:hover .matrix-dot-label { opacity: 1; }
+
+  /* Initiative legend */
+  .matrix-legend { display: flex; flex-direction: column; gap: 0; }
+
+  .legend-header {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .legend-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .legend-items { display: flex; flex-direction: column; gap: 3px; }
+
+  .legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    transition: background 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+
+  .legend-item:hover {
+    background: var(--bg2);
+    border-color: var(--line);
+  }
+
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .legend-content { flex: 1; }
+
+  .legend-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .legend-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .legend-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+  }
+
+  /* COLOR CLASSES */
+  .c-teal { color: var(--teal); border-color: var(--teal); background: var(--teal-dim); }
+  .c-amber { color: var(--amber); border-color: var(--amber); background: var(--amber-dim); }
+  .c-rose { color: var(--rose); border-color: var(--rose); background: var(--rose-dim); }
+  .c-blue { color: var(--blue); border-color: var(--blue); background: var(--blue-dim); }
+  .c-muted { color: var(--muted); border-color: var(--muted); background: rgba(100,116,139,0.1); }
+
+  .dot-color-teal { border-color: var(--teal); background: var(--teal); box-shadow: 0 0 8px var(--teal-glow); }
+  .dot-color-amber { border-color: var(--amber); background: var(--amber); }
+  .dot-color-blue { border-color: var(--blue); background: var(--blue); }
+  .dot-color-rose { border-color: var(--rose); background: var(--rose); }
+  .dot-color-muted { border-color: var(--muted); background: var(--muted); }
+
+  /* SUCCESS CONDITIONS */
+  .conditions-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--line);
+  }
+
+  .conditions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 48px;
+  }
+
+  .condition {
+    background: var(--bg);
+    padding: 32px 28px;
+    transition: background 0.3s;
+  }
+
+  .condition:hover { background: var(--bg3); }
+
+  .cond-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--teal);
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .cond-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .cond-text {
+    font-size: 13.5px;
+    color: #94a3b8;
+    line-height: 1.65;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+  }
+
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .footer-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .animate {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+  .d5 { animation-delay: 0.7s; }
+
+  .live-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    margin-right: 8px;
+    animation: pulse 2s infinite;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .pillars-grid, .months-grid, .conditions-grid {
+      grid-template-columns: 1fr;
+    }
+    .matrix-wrap {
+      grid-template-columns: 1fr;
+    }
+    .month-col { border-right: none; border-bottom: 1px solid var(--line); }
+    .hero { padding: 60px 24px; }
+    .section { padding: 64px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-badge"><span class="live-dot"></span>Q3 2025 — Ejecución</div>
+  <div class="hero-inner">
+    <div class="eyebrow animate d1">Carrier Services × Inteligencia Artificial</div>
+    <h1 class="animate d2">
+      Plan de<br>
+      <span class="accent">90 días</span> hacia<br>
+      <span class="dim">la autonomía</span>
+    </h1>
+    <p class="hero-desc animate d3">
+      Tres meses para transformar una operación reactiva en un modelo predictivo, 
+      financieramente preciso y orientado a la rentabilidad regional.
+    </p>
+    <div class="hero-stats animate d4">
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Pilares estratégicos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">12</span>
+        <span class="stat-label">Semanas de ejecución</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Iniciativas prioritarias</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">10</span>
+        <span class="stat-label">Años de horizonte</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section>
+  <div class="section">
+    <div class="section-label">Los tres pilares</div>
+    <h2>Qué vamos a transformar</h2>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-icon teal">🛡</div>
+        <h3>Resiliencia y Continuidad Operativa</h3>
+        <p>Modelos predictivos que anticipan fallas en telecomunicaciones, degradaciones de red y errores de configuración antes de que impacten la operación. IA que activa acciones correctivas de forma preventiva.</p>
+        <span class="pillar-tag tag-teal">Predictivo</span>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-icon amber">💰</div>
+        <h3>Optimización y Precisión Financiera</h3>
+        <p>Automatización inteligente de conciliación de facturas y distribución de costos en múltiples países. Validación de contratos, consumos y tarifas en tiempo real, con detección de fugas financieras.</p>
+        <span class="pillar-tag tag-amber">Financiero</span>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-icon blue">⚙</div>
+        <h3>Ecosistema de Gestión Autónoma</h3>
+        <p>Agentes autónomos que gestionan de extremo a extremo el ciclo de vida de los carriers: contratación, validaciones, órdenes, seguimiento, facturación y cumplimiento contractual.</p>
+        <span class="pillar-tag tag-blue">Autónomo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="section">
+    <div class="section-label">Plan de ejecución</div>
+    <h2>Mes a mes, semana a semana</h2>
+    <div class="months-grid">
+
+      <div class="month-col">
+        <div class="month-header">
+          <div class="month-dot dot-teal"></div>
+          <div>
+            <div class="month-num">Mes 01</div>
+            <div class="month-title">Diagnóstico y Fundamentos</div>
+          </div>
+        </div>
+        <div class="week-list">
+          <div class="week-item">
+            <span class="week-badge m1">Sem 1–2</span>
+            <div class="week-text">
+              <strong>Mapeo del estado actual</strong>
+              Documentar procesos con criterio de automatizabilidad: fuentes de datos, estructuración y flujos existentes por pilar.
+            </div>
+          </div>
+          <div class="week-item">
+            <span class="week-badge m1">Sem 3</span>
+            <div class="week-text">
+              <strong>Selección de casos de uso sprint</strong>
+              Un caso por pilar: datos disponibles hoy, impacto demostrable en 60 días, sin inversión tecnológica nueva.
+            </div>
+          </div>
+          <div class="week-item">
+            <span class="week-badge m1">Sem 4</span>
+            <div class="week-text">
+              <strong>Infraestructura de datos mínima</strong>
+              Centralizar, limpiar y hacer accesibles los datos de los casos piloto desde ERP, ticketing y portales de carriers.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="month-col">
+        <div class="month-header">
+          <div class="month-dot dot-amber"></div>
+          <div>
+            <div class="month-num">Mes 02</div>
+            <div class="month-title">Construcción de Pilotos</div>
+          </div>
+        </div>
+        <div class="week-list">
+          <div class="week-item">
+            <span class="week-badge m2">Sem 5–6</span>
+            <div class="week-text">
+              <strong>Modelo de alerta temprana</strong>
+              Tablero que cruza incidentes históricos con variables de riesgo: mantenimientos, tráfico atípico, carriers con mayor recurrencia.
+            </div>
+          </div>
+          <div class="week-item">
+            <span class="week-badge m2">Sem 5–6</span>
+            <div class="week-text">
+              <strong>Motor de validación de facturas</strong>
+              Comparación automatizada de cada línea contra el contrato: tarifa, volumen, penalizaciones, y marcado de anomalías por nivel de riesgo.
+            </div>
+          </div>
+          <div class="week-item">
+            <span class="week-badge m2">Sem 5–6</span>
+            <div class="week-text">
+              <strong>Automatización de seguimiento de órdenes</strong>
+              Generación automática de reportes de estado, escalaciones por SLA vencido y notificaciones internas.
+            </div>
+          </div>
+          <div class="week-item">
+            <span class="week-badge m2">Sem 7–8</span>
+            <div class="week-text">
+              <strong>Validación con el equipo</strong>
+              ¿Reduce trabajo manual o genera trabajo nuevo? Las respuestas ajustan la iteración final.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="month-col">
+        <div class="month-header">
+          <div class="month-dot dot-blue"></div>
+          <div>
+            <div class="month-num">Mes 03</div>
+            <div class="month-title">Estabilización y Caso de Negocio</div>
+          </div>
+        </div>
+        <div class="week-list">
+          <div class="week-item">
+            <span class="week-badge m3">Sem 9–10</span>
+            <div class="week-text">
+              <strong>Ajuste y refinamiento</strong>
+              Corregir falsos positivos, afinar reglas del modelo de alerta y eliminar fricciones en el flujo de órdenes.
+            </div>
+          </div>
+          <div class="week-item">
+            <span class="week-badge m3">Sem 11</span>
+            <div class="week-text">
+              <strong>Medición de resultados</strong>
+              Horas-analista recuperadas, inconsistencias de facturación detectadas e incidentes anticipados versus total.
+            </div>
+          </div>
+          <div class="week-item">
+            <span class="week-badge m3">Sem 12</span>
+            <div class="week-text">
+              <strong>Roadmap de 12 meses</strong>
+              Documento ejecutivo que conecta resultados del piloto con la visión de 10 años y propone próximos hitos con recursos y responsables.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRIORITY MATRIX -->
+<section class="matrix-section">
+  <div class="section">
+    <div class="section-label">Priorización</div>
+    <h2>Matriz de impacto vs. esfuerzo</h2>
+
+    <div class="matrix-wrap">
+      <!-- Matrix visual -->
+      <div>
+        <div class="matrix-container">
+          <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">IMPACTO ALTO</div>
+          <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">IMPACTO BAJO</div>
+          <div style="position:absolute;left:8px;top:50%;transform:translateY(-50%) rotate(-90deg);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;">ESFUERZO BAJO</div>
+          <div style="position:absolute;right:8px;top:50%;transform:translateY(-50%) rotate(90deg);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;">ESFUERZO ALTO</div>
+          
+          <div style="position:absolute;inset:28px;" id="matrixInner">
+            <div class="matrix-grid">
+              <!-- Q1: Alto impacto, bajo esfuerzo = Quick wins -->
+              <div class="quadrant q1">
+                <span class="q-label">Quick Wins ★</span>
+              </div>
+              <!-- Q2: Alto impacto, alto esfuerzo = Proyectos estratégicos -->
+              <div class="quadrant q2">
+                <span class="q-label">Estratégicos</span>
+              </div>
+              <!-- Q3: Bajo impacto, bajo esfuerzo = Fill-ins -->
+              <div class="quadrant q3">
+                <span class="q-label">Secundarios</span>
+              </div>
+              <!-- Q4: Bajo impacto, alto esfuerzo = Evitar -->
+              <div class="quadrant q4">
+                <span class="q-label">Revisar</span>
+              </div>
+            </div>
+
+            <!-- DOTS - positioned as % of the inner matrix area -->
+            <!-- A: Seguimiento órdenes — alto impacto, muy bajo esfuerzo → Q1 top-left -->
+            <div class="matrix-dot" style="left:18%;top:15%;">
+              <div class="matrix-dot-circle dot-color-teal"></div>
+              <div class="matrix-dot-label c-teal">A — Seguimiento de órdenes</div>
+            </div>
+            <!-- B: Motor validación facturas — alto impacto, esfuerzo medio → Q1/Q2 borde -->
+            <div class="matrix-dot" style="left:38%;top:22%;">
+              <div class="matrix-dot-circle dot-color-amber"></div>
+              <div class="matrix-dot-label c-amber">B — Motor validación facturas</div>
+            </div>
+            <!-- C: Roadmap ejecutivo — muy alto impacto estratégico, bajo esfuerzo → Q1 -->
+            <div class="matrix-dot" style="left:24%;top:32%;">
+              <div class="matrix-dot-circle dot-color-teal"></div>
+              <div class="matrix-dot-label c-teal">C — Roadmap 12 meses</div>
+            </div>
+            <!-- D: Modelo alerta temprana — alto impacto, esfuerzo medio-alto → Q2 -->
+            <div class="matrix-dot" style="left:62%;top:18%;">
+              <div class="matrix-dot-circle dot-color-amber"></div>
+              <div class="matrix-dot-label" style="left:auto;right:18px;background:var(--amber-dim);color:var(--amber);">D — Modelo alerta temprana</div>
+            </div>
+            <!-- E: Infra de datos — impacto medio, esfuerzo medio → centro Q1-Q2 -->
+            <div class="matrix-dot" style="left:48%;top:45%;">
+              <div class="matrix-dot-circle dot-color-blue"></div>
+              <div class="matrix-dot-label c-blue">E — Infraestructura datos</div>
+            </div>
+            <!-- F: Mapeo estado actual — impacto fundacional medio-bajo, muy bajo esfuerzo → Q3 -->
+            <div class="matrix-dot" style="left:20%;top:68%;">
+              <div class="matrix-dot-circle dot-color-muted"></div>
+              <div class="matrix-dot-label c-muted">F — Mapeo estado actual</div>
+            </div>
+
+            <!-- CENTER CROSS LINES -->
+            <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);pointer-events:none;"></div>
+            <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:var(--line);pointer-events:none;"></div>
+          </div>
+        </div>
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;color:var(--muted);margin-top:14px;text-align:center;">Pase el cursor sobre cada punto para ver la iniciativa</p>
+      </div>
+
+      <!-- LEGEND -->
+      <div class="matrix-legend">
+        <div class="legend-header">6 iniciativas priorizadas</div>
+        <p class="legend-sub">Ordenadas por cuadrante estratégico. Las Quick Wins generan evidencia de valor en semanas; los Estratégicos construyen la base para escalar.</p>
+
+        <div class="legend-items">
+          <div class="legend-item">
+            <div class="legend-dot dot-color-teal"></div>
+            <div class="legend-content">
+              <div class="legend-name">
+                A — Automatización seguimiento de órdenes
+                <span class="legend-pill c-teal">Quick Win</span>
+              </div>
+              <div class="legend-meta">Pilar 3 · Sem 5–6 · Esfuerzo bajo · Impacto alto</div>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <div class="legend-dot dot-color-amber"></div>
+            <div class="legend-content">
+              <div class="legend-name">
+                B — Motor de validación de facturas
+                <span class="legend-pill c-amber">Prioritario</span>
+              </div>
+              <div class="legend-meta">Pilar 2 · Sem 5–6 · Esfuerzo medio · Impacto alto</div>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <div class="legend-dot dot-color-teal"></div>
+            <div class="legend-content">
+              <div class="legend-name">
+                C — Roadmap ejecutivo 12 meses
+                <span class="legend-pill c-teal">Quick Win</span>
+              </div>
+              <div class="legend-meta">Todos los pilares · Sem 12 · Esfuerzo bajo · Impacto estratégico alto</div>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <div class="legend-dot dot-color-amber"></div>
+            <div class="legend-content">
+              <div class="legend-name">
+                D — Modelo de alerta temprana
+                <span class="legend-pill c-amber">Estratégico</span>
+              </div>
+              <div class="legend-meta">Pilar 1 · Sem 5–6 · Esfuerzo medio-alto · Impacto alto</div>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <div class="legend-dot dot-color-blue"></div>
+            <div class="legend-content">
+              <div class="legend-name">
+                E — Infraestructura de datos mínima
+                <span class="legend-pill c-blue">Fundacional</span>
+              </div>
+              <div class="legend-meta">Todos los pilares · Sem 4 · Esfuerzo medio · Habilitador crítico</div>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <div class="legend-dot dot-color-muted"></div>
+            <div class="legend-content">
+              <div class="legend-name">
+                F — Mapeo del estado actual
+                <span class="legend-pill c-muted">Diagnóstico</span>
+              </div>
+              <div class="legend-meta">Todos los pilares · Sem 1–2 · Esfuerzo bajo · Prerrequisito</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quadrant key -->
+        <div style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line);">
+          <div style="background:var(--bg2);padding:12px 14px;">
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);margin-bottom:4px;">★ Quick Wins</div>
+            <div style="font-size:11px;color:var(--muted);">Alto impacto, bajo esfuerzo. Ejecutar primero para generar confianza.</div>
+          </div>
+          <div style="background:var(--bg2);padding:12px 14px;">
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber);margin-bottom:4px;">Estratégicos</div>
+            <div style="font-size:11px;color:var(--muted);">Alto impacto, más inversión. Planificar con cuidado y recursos.</div>
+          </div>
+          <div style="background:var(--bg2);padding:12px 14px;">
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Secundarios</div>
+            <div style="font-size:11px;color:var(--muted);">Bajo impacto, bajo esfuerzo. Hacer solo si hay capacidad disponible.</div>
+          </div>
+          <div style="background:var(--bg2);padding:12px 14px;">
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);margin-bottom:4px;">Revisar</div>
+            <div style="font-size:11px;color:var(--muted);">Alto esfuerzo, bajo impacto. Cuestionar antes de comprometer recursos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONDITIONS -->
+<section class="conditions-section">
+  <div class="section">
+    <div class="section-label">Factores críticos</div>
+    <h2>Tres condiciones que<br>no son negociables</h2>
+    <div class="conditions-grid">
+      <div class="condition">
+        <div class="cond-num">01</div>
+        <div class="cond-title">Patrocinador ejecutivo activo</div>
+        <p class="cond-text">Un ejecutivo que proteja el tiempo del equipo durante el trimestre. Los pilotos compiten con la operación diaria — sin cobertura institucional, la urgencia operativa siempre gana.</p>
+      </div>
+      <div class="condition">
+        <div class="cond-num">02</div>
+        <div class="cond-title">Acceso real a datos en semana 2</div>
+        <p class="cond-text">Si los sistemas no permiten extracción estructurada, el mes 1 completo se consume en gestión de accesos. El acceso a datos no es un detalle técnico: es el proyecto mismo.</p>
+      </div>
+      <div class="condition">
+        <div class="cond-num">03</div>
+        <div class="cond-title">Documentación honesta de procesos</div>
+        <p class="cond-text">El equipo debe documentar sus procesos reales, incluyendo los workarounds informales. Esos son exactamente los procesos que la IA necesita aprender a reemplazar primero.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div style="border-top:1px solid var(--line);">
+  <footer>
+    <div class="footer-brand">Carrier Services × IA</div>
+    <div class="footer-meta">Plan 90 días — Teleperformance LATAM · Bogotá</div>
+  </footer>
+</div>
+
+<script>
+  // Intersection Observer for fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.pillar, .month-col, .condition, .legend-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // Matrix dot tooltip repositioning for right-side dots
+  document.querySelectorAll('.matrix-dot').forEach(dot => {
+    dot.addEventListener('mouseenter', () => {
+      const label = dot.querySelector('.matrix-dot-label');
+      const rect = dot.getBoundingClientRect();
+      const parentRect = dot.parentElement.getBoundingClientRect();
+      // If dot is in right half, show label to the left
+      if (rect.left - parentRect.left > parentRect.width / 2) {
+        label.style.left = 'auto';
+        label.style.right = '18px';
+      }
+    });
+  });
+</script>
+</body>
+</html>
